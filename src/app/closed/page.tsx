@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "ARC Web 移行のお知らせ",
   description:
-    "旧ARC Webは閉鎖し、新しいARC Webへ移行します。",
+    "旧ARC Webは閉鎖しました。新しいARC Webをご利用ください。",
 };
 
 export default function ClosedPage() {
@@ -27,17 +27,20 @@ export default function ClosedPage() {
 
         <section className="mt-8 rounded-xl bg-emerald-50 p-6 ring-1 ring-emerald-200">
           <h2 className="text-xl font-bold text-emerald-900">
-            新しいARC Webについて
+            新しいARC Webはこちら
           </h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-emerald-900">
-            <li>新しいARC Webは現在準備中です。</li>
-            <li>
-              公開日と新しいURLは、準備が整い次第、愛知ローバース会議の公式SNS等でお知らせします。
-            </li>
-            <li>
-              新サイト公開までの行事申込や連絡方法は、各行事の案内をご確認ください。
-            </li>
-          </ul>
+          <p className="mt-3 leading-relaxed text-emerald-900">
+            今後の行事申込や各種案内は、新しいARC Webをご利用ください。ブックマークの変更をお願いいたします。
+          </p>
+          <a
+            href="https://aichi-rovers-conference.web.app/"
+            className="mt-5 inline-block rounded-lg bg-emerald-600 px-6 py-3 font-bold text-white transition hover:bg-emerald-700"
+          >
+            新しいARC Webを開く
+          </a>
+          <p className="mt-3 break-all text-sm text-emerald-800">
+            https://aichi-rovers-conference.web.app/
+          </p>
         </section>
 
         <p className="mt-8 leading-relaxed text-neutral-700">
