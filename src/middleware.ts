@@ -40,6 +40,20 @@ function validateNext(n?: string | null) {
 }
 
 export async function middleware(req: NextRequest) {
+  // ARC Web closing notice: send every page to /closed and stop APIs.
+  {
+    const { pathname } = req.nextUrl;
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json(
+        { error: "This service has closed." },
+        { status: 410 }
+      );
+    }
+    if (pathname !== "/closed") {
+      return NextResponse.redirect(new URL("/closed", req.url), 307);
+    }
+    return NextResponse.next();
+  }
   // 0) /api/auth/login|logout は完全素通し
   if (shouldBypassAll(req)) return NextResponse.next();
 
